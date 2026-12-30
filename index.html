@@ -66,11 +66,17 @@ li i{flex:1 0 16px;border-bottom:2px dotted var(--line)}
 li>span:first-child{flex:0 1 auto}li b{flex:none;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
 .ok{display:inline-block;width:22px;height:22px;margin-left:6px;vertical-align:-5px;color:var(--ok)}.ok svg{display:block}
 .star .ok:not(.leaf,.fish,.chili){color:#ffc56b;--slash:#ff8473}
-.key{display:flex;gap:10px;margin-top:22px;font-size:15px;line-height:1.4}.key .ok{flex:none;margin:0}.two{margin-top:10px}.two{gap:5px 6px;flex-wrap:wrap;align-items:center}.two span:nth-child(2),.two span:nth-child(4){margin-right:5px}.chili{color:light-dark(#c4161c,#ff6a5c);--stem:light-dark(#3b7d2a,#93d07c)}.star .chili{color:#ff6a5c;--stem:#93d07c}
+.key{margin-top:22px;font-size:15px;line-height:1.4}.key .ok{flex:none;margin:0}.chili{color:light-dark(#c4161c,#ff6a5c);--stem:light-dark(#3b7d2a,#93d07c)}.star .chili{color:#ff6a5c;--stem:#93d07c}
 .nb{white-space:nowrap}.leaf{color:light-dark(#3b7d2a,#93d07c);--cut:var(--bg)}.fish{color:light-dark(#1f6f9e,#7cc4ec);--cut:var(--bg)}.star .leaf{color:#93d07c;--cut:#33201a}.star .fish{color:#7cc4ec;--cut:#33201a}
+.chips{display:grid;grid-template-columns:repeat(4,auto);justify-content:start;gap:8px;margin-top:14px}
+.chips button{display:flex;align-items:center;gap:6px;min-height:42px;border:2px solid var(--line);border-radius:21px;background:none;padding:4px 14px 4px 9px;font-size:15px;font-weight:600}
+.chips .ok{margin:0;flex:none}.chips [aria-pressed=true]{border-color:var(--ink);background:light-dark(#ffe9d0,#4a2e14)}.chips [aria-pressed=true] .ok{--cut:light-dark(#ffe9d0,#4a2e14)}
+.dim{opacity:.28}li,.star{transition:opacity .15s}
+.next{display:block;width:100%;min-height:44px;border:0;background:none;text-align:start;padding:9px 2px 5px;font-size:16px;line-height:1.35}.next::after{content:" ›";color:var(--head);font-weight:700}.next b{color:var(--head)}
+@media(max-width:560px){.chips{grid-template-columns:1fr 1fr;justify-content:stretch}}
 .shut{text-align:center;padding-block:44px 30px}.shut h2{font-size:clamp(32px,5vw,46px)}.shut p{margin-top:12px;color:var(--soft)}
 .shut button{margin-top:24px;min-height:50px;border:0;border-radius:25px;padding:6px 26px;background:var(--org);color:var(--brown);font-weight:700}
-@media(max-width:700px){.cols{columns:1}.star{padding:14px 16px}.star h2{font-size:24px}.star strong{font-size:23px}.key{margin-top:14px}section{padding-top:20px}h3{font-size:25px;margin-bottom:4px}.shut{padding-block:26px 18px}}
+@media(max-width:700px){.cols{columns:1}.star{padding:14px 16px}.star h2{font-size:24px}.star strong{font-size:23px}.key{margin-top:10px}section{padding-top:20px}h3{font-size:25px;margin-bottom:4px}.shut{padding-block:26px 18px}}
 #week{margin-top:22px}#week+#calc{margin-top:12px}#week summary::after{margin-left:auto}#week summary{position:static;font-size:21px}#calc summary{font-size:21px}#all{margin-top:14px}#all a{color:var(--head);font-weight:600;display:inline-block;padding-block:8px}
 #week button{display:grid;grid-template-columns:3.7em 1fr auto;gap:10px;align-items:center;width:100%;min-height:50px;padding:6px 0;border:0;border-top:1px solid var(--line);background:none;text-align:start;font-size:16px;line-height:1.3}
 #week button>b:first-child{color:var(--head);white-space:nowrap}#week button>b:last-child{white-space:nowrap}
@@ -147,7 +153,26 @@ function specials(cur){
     if(k===cur)b.setAttribute('aria-current','date');b.setAttribute('aria-label',fmt(k,full)+': '+x.name+', '+x.price+'. Apri il menù');
     b.onclick=()=>{week.open=false;go(k);scrollTo(0,0)};rows.push(b)}
   wl.replaceChildren(...rows);week.hidden=!rows.length}
+// Filtri: le icone scelte lasciano in evidenza solo i piatti che le hanno tutte
+const filt=new Set(),none=el('p','Nessun piatto di questo giorno ha le icone scelte.','key none');
+const tag=(e,x)=>{e.dataset.t=(x.gf?'g':'')+(x.k||'')+(hot(x.name)?'c':'');return e};
+function mark(){let n=0;for(const e of document.querySelectorAll('[data-t]')){const ok=[...filt].every(f=>e.dataset.t.includes(f));e.classList.toggle('dim',!ok);n+=ok}
+  for(const b of document.querySelectorAll('[data-f]'))b.setAttribute('aria-pressed',filt.has(b.dataset.f));none.hidden=n>0}
+// Una riga con il piatto speciale del prossimo giorno aperto
+function nextSpecial(cur){
+  const k=Object.keys(all).sort().find(k=>k>cur&&open(k));if(!k)return[];
+  const e=Object.entries(all[k]).find(([t])=>/^piatto speciale/i.test(clean(t)));if(!e)return[];
+  const dm=new Date();dm.setDate(dm.getDate()+1);const w=k===iso(new Date())?'oggi':k===iso(dm)?'domani':fmt(k,{weekday:'long',day:'numeric'});
+  const b=el('button',null,'next');b.type='button';b.append(el('b',w[0].toUpperCase()+w.slice(1)+': '),parse(e[1][0]).name);b.onclick=()=>{go(k);scrollTo(0,0)};return[b]}
 function go(k){pick=k;draw()}
+// Scorrere con il dito a sinistra o a destra cambia giorno
+let t0=null;
+document.addEventListener('touchstart',e=>{const p=e.touches[0];t0=e.touches.length>1||e.target.closest('nav')||p.clientX<28||p.clientX>innerWidth-28?null:{x:p.clientX,y:p.clientY,t:Date.now()}},{passive:true});
+document.addEventListener('touchcancel',()=>{t0=null},{passive:true});
+document.addEventListener('touchend',e=>{if(!t0)return;const p=e.changedTouches[0],dx=p.clientX-t0.x,dy=p.clientY-t0.y,ms=Date.now()-t0.t;t0=null;
+  if(Math.abs(dx)<60||Math.abs(dx)<2*Math.abs(dy)||ms>700||String(getSelection()))return;
+  const ks=list(),k=ks[ks.indexOf(pick||target())+(dx<0?1:-1)];if(!k)return;
+  go(k);scrollTo(0,0);for(const i of['star','menu'])$(i).animate?.([{opacity:0,transform:`translateX(${matchMedia('(prefers-reduced-motion:reduce)').matches?0:dx<0?24:-24}px)`},{opacity:1,transform:'none'}],{duration:180,easing:'ease-out'})},{passive:true});
 function draw(){
   const cur=pick||target(),d=all[cur],ks=list(),box=$('menu'),star=$('star');
   $('title').textContent=fmt(cur,full);
@@ -163,13 +188,14 @@ function draw(){
     else w.append(el('p','Il prossimo menù compare qui appena Iperal lo pubblica.'));
     box.append(w);specials(cur);return}
   box.className='cols';
-  const key=el('p',null,'key'),kt=el('span');kt.append('Probabilmente poco o niente glutine, a giudicare dal nome. ',el('strong','Non verificato: non adatto a chi è celiaco o allergico.'));key.append(tick(),kt);
-  const k2=el('p',null,'key two');k2.append(leaf(),el('span','Vegetariano'),fish(),el('span','Con pesce'),chili(),el('span','Piccante'));;
+  const key=el('p',null,'key');key.append('Spiga: probabilmente poco o niente glutine, a giudicare dal nome. ',el('strong','Non verificato: non adatto a chi è celiaco o allergico.'));
+  const chips=el('div',null,'chips');chips.setAttribute('role','group');chips.setAttribute('aria-label','Evidenzia i piatti');
+  chips.append(...[['g',tick,'Poco glutine'],['v',leaf,'Vegetariano'],['p',fish,'Con pesce'],['c',chili,'Piccante']].map(([k,ic,t])=>{const b=el('button'),i=ic();i.setAttribute('aria-hidden','true');b.type='button';b.append(i,el('span',t));b.dataset.f=k;b.onclick=()=>{filt.has(k)?filt.delete(k):filt.add(k);if(filt.has(k)&&k==='v')filt.delete('p');if(filt.has(k)&&k==='p')filt.delete('v');mark()};return b}));
   for(const[t,rows]of Object.entries(d)){const title=clean(t),it=rows.map(parse);if(!it.length)continue;
-    if(/^piatto speciale/i.test(title)){const c=el('div',null,'star'),h=named('h2',it[0]);c.append(el('p','Il piatto speciale'),h,el('strong',it[0].price));star.append(c);continue}
-    const u=el('ul');u.append(...it.map(x=>{const l=el('li');l.append(named('span',x),el('i'),el('b',x.price));return l}));
+    if(/^piatto speciale/i.test(title)){const c=tag(el('div',null,'star'),it[0]),h=named('h2',it[0]);c.append(el('p','Il piatto speciale'),h,el('strong',it[0].price));star.append(c);continue}
+    const u=el('ul');u.append(...it.map(x=>{const l=tag(el('li'),x);l.append(named('span',x),el('i'),el('b',x.price));return l}));
     const sec=el('section');sec.append(el('h3',title),u);box.append(sec)}
-  star.append(key,k2);specials(cur);sum(cur,1);
+  star.append(...nextSpecial(cur),chips,key,none);specials(cur);sum(cur,1);mark();
 }
 draw();
 // Come app: copia salvata per quando manca la rete, e ricarica se è rimasta aperta da più di 30 minuti
