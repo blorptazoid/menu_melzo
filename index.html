@@ -71,6 +71,7 @@ li>span:first-child{flex:0 1 auto}li b{flex:none;font-weight:700;white-space:now
 .chips{display:grid;grid-template-columns:repeat(4,auto);justify-content:start;gap:8px;margin-top:14px}
 .chips button{display:flex;align-items:center;gap:6px;min-height:42px;border:2px solid var(--line);border-radius:21px;background:none;padding:4px 14px 4px 9px;font-size:15px;font-weight:600}
 .chips .ok{margin:0;flex:none}.chips [aria-pressed=true]{border-color:var(--ink);background:light-dark(#ffe9d0,#4a2e14)}.chips [aria-pressed=true] .ok{--cut:light-dark(#ffe9d0,#4a2e14)}
+.gl{display:flex;gap:10px}
 .dim{opacity:.28}li,.star{transition:opacity .15s}
 .next{display:block;width:100%;min-height:44px;border:0;background:none;text-align:start;padding:9px 2px 5px;font-size:16px;line-height:1.35}.next::after{content:" ›";color:var(--head);font-weight:700}.next b{color:var(--head)}
 @media(max-width:560px){.chips{grid-template-columns:1fr 1fr;justify-content:stretch}}
@@ -188,7 +189,7 @@ function draw(){
     else w.append(el('p','Il prossimo menù compare qui appena Iperal lo pubblica.'));
     box.append(w);specials(cur);return}
   box.className='cols';
-  const key=el('p',null,'key');key.append('Spiga: probabilmente poco o niente glutine, a giudicare dal nome. ',el('strong','Non verificato: non adatto a chi è celiaco o allergico.'));
+  const key=el('p',null,'key gl'),kt=el('span');kt.append('Probabilmente poco o niente glutine, a giudicare dal nome. ',el('strong','Non verificato: non adatto a chi è celiaco o allergico.'));key.append(tick(),kt);
   const chips=el('div',null,'chips');chips.setAttribute('role','group');chips.setAttribute('aria-label','Evidenzia i piatti');
   chips.append(...[['g',tick,'Poco glutine'],['v',leaf,'Vegetariano'],['p',fish,'Con pesce'],['c',chili,'Piccante']].map(([k,ic,t])=>{const b=el('button'),i=ic();i.setAttribute('aria-hidden','true');b.type='button';b.append(i,el('span',t));b.dataset.f=k;b.onclick=()=>{filt.has(k)?filt.delete(k):filt.add(k);if(filt.has(k)&&k==='v')filt.delete('p');if(filt.has(k)&&k==='p')filt.delete('v');mark()};return b}));
   for(const[t,rows]of Object.entries(d)){const title=clean(t),it=rows.map(parse);if(!it.length)continue;
