@@ -4,7 +4,10 @@
 <meta name="description" content="Il menù del giorno, pagina non ufficiale.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#f7941d">
-<link rel="icon" href="icona.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="icon" href="icona-192.png">
 <link rel="apple-touch-icon" href="icona.png">
 <meta name="apple-mobile-web-app-title" content="Menù Melzo">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -26,7 +29,7 @@ header p{font-weight:600;font-size:15px;line-height:1.35}
 h1{font-size:clamp(23px,6.8vw,42px);margin-block:2px 4px}h1::first-letter{text-transform:uppercase}
 header small{font-size:14px;font-weight:400}
 </style>
-<header><div class="in"><p>Iperal Melzo, a pranzo</p><h1 id="title">Menù del giorno</h1><p><span id="when">Orario indicato: 11:30–14:30</span></p><p><small>Pagina non ufficiale, non collegata a Iperal</small></p></div></header>
+<header><div class="in"><p>Iperal Melzo, a pranzo</p><h1 id="title">Menù del giorno</h1><p><span id="when">Orario indicato: 11:30–14:30</span></p><p><small>Pagina non ufficiale, non collegata a Iperal</small></p><p id="off" hidden>Sei senza rete: questo è l’ultimo menù salvato.</p></div></header>
 <style>
 nav{border-bottom:1px solid var(--line)}
 #days{display:flex;gap:4px;overflow-x:auto;padding-block:8px;scroll-snap-type:x proximity}
@@ -169,6 +172,9 @@ function draw(){
   star.append(key,k2);specials(cur);sum(cur,1);
 }
 draw();
-document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!(pick&&(bill[pick]||[]).length)){pick=null;draw()}});
+// Come app: copia salvata per quando manca la rete, e ricarica se è rimasta aperta da più di 30 minuti
+const nata=Date.now(),rete=()=>{$('off').hidden=navigator.onLine};rete();addEventListener('online',rete);addEventListener('offline',rete);
+if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&navigator.onLine&&Date.now()-nata>18e5)location.reload();else if(!document.hidden&&!(pick&&(bill[pick]||[]).length)){pick=null;draw()}});
 }
 </script></body></html>
