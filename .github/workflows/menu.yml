@@ -1,32 +1,47 @@
 name: Aggiorna menù
 on:
+  schedule:            # orari UTC: in Italia +1 d'inverno, +2 d'estate
+    - cron: '13,43 5-10 * * *'
+    - cron: '13 16-19 * * *'
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['.github/workflows/menu.yml']
+    paths: ['.github/workflows/menu.yml', 'aggiorna.py']
 permissions:
   contents: write
+  pages: write
+  issues: write
+concurrency: aggiorna-menu
 jobs:
-  lettura:
+  aggiorna:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@v4
-      - run: pip install -q pdfplumber
-      - name: Scarica e legge il PDF
+      - run: pip install -q pdfplumber==0.11.10
+      - name: Scarica il PDF
         run: |
-          mkdir -p out
-          curl -sSL -A "Mozilla/5.0" -w '%{http_code} %{content_type} %{size_download}\n' -o out/menu.pdf "https://www.iperal.it/wp-content/uploads/Menu_melzo_bergamo.pdf?v=$(date +%s)" | tee out/stato.txt
-          python - <<'P' || true
-          import pdfplumber,json
-          r=[]
-          with pdfplumber.open('out/menu.pdf') as d:
-              for p in d.pages:
-                  r.append({'w':p.width,'h':p.height,'words':[[round(w['x0'],1),round(w['x1'],1),round(w['top'],1),round(w['bottom'],1),round(w['size'],1),w['fontname'][-22:],w['text']] for w in p.extract_words(extra_attrs=['size','fontname'],keep_blank_chars=False)]})
-          json.dump(r,open('out/parole.json','w'),ensure_ascii=False)
-          P
-      - name: Salva il risultato su un ramo di prova
+          UA="Mozilla/5.0 (menu_melzo; pagina non ufficiale)"
+          URL=$(curl -fsSL --retry 3 -A "$UA" https://www.iperal.it/i-servizi/ristobar/ | grep -oiE '/wp-content/uploads/[A-Za-z0-9_/-]*melzo[A-Za-z0-9_-]*\.pdf' | head -1 || true)
+          URL="https://www.iperal.it${URL:-/wp-content/uploads/Menu_melzo_bergamo.pdf}"
+          echo "$URL"
+          curl -fsSL --retry 3 -A "$UA" -o /tmp/menu.pdf "$URL?v=$(date +%s)"
+          head -c 5 /tmp/menu.pdf | grep -q '%PDF-'
+      - name: Aggiorna la pagina
+        run: TZ=Europe/Rome python aggiorna.py /tmp/menu.pdf index.html
+      - name: Pubblica
         run: |
+          git diff --quiet index.html && exit 0
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git checkout -q -B prova-lettura
-          git add -f out && git commit -qm "Prova di lettura" && git push -qf origin prova-lettura
+          git commit -qm "Aggiorna il menù" index.html
+          git pull -q --rebase && git push -q
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds" || true
+      - name: Avvisa se qualcosa non va
+        if: failure()
+        run: |
+          T="Il menù non si aggiorna"
+          [ -n "$(gh issue list --state open --search "$T in:title" --json number -q '.[].number')" ] && exit 0
+          gh issue create --title "$T" --body "L'aggiornamento automatico si è fermato e la pagina non è stata modificata. Dettagli: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
