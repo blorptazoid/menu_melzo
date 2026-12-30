@@ -20,6 +20,7 @@ jobs:
       GH_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@v4
+      - run: git push origin --delete prova-lettura || true
       - run: pip install -q pdfplumber==0.11.10
       - name: Scarica il PDF
         run: |

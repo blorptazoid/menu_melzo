@@ -162,7 +162,7 @@ def rx(s):
 
 
 NO_G = rx(r"bleu|panat|impan|crosta|gratin|fritt|pastella|torta|hamburger|falafel|scaloppin|spezzatin|salm[iì]\b|tonnat|r[öo]sti"
-          r"|goulash|gulasch|polpett|\bpizz(a|e|ett)|cr[eê]p|crespell|quiche|sfogl|focacc|\bpane\b|crostin|crouton|farro|orzo|cous|bulgur|seitan"
+          r"|goulash|gulasch|polpett|\bpizz(a|e|ett[ae])\b|cr[eê]p|crespell|quiche|sfogl|focacc|\bpane\b|crostin|crouton|farro|orzo|cous|bulgur|seitan"
           r"|cotolett|milanese|arancin|crocchett|sformat|flan|salsa|besciamel|ripien|dessert|\bdolc|torta|salsicc|ortolana|gnocch|lasagn|cannellon|pasta")
 SI_G_2 = rx(r"al forno|arrost|grigli|vapore|erbe|piastra|less[oa]|bollit|rucola|pomodorin|insalata|paella|risott|^polenta")
 PESCE = rx(r"pesce|tonn|salmon|orata|branzin|spada|polpo|gamber|merluzz|baccal|acciug|alici|sgombr|trota|platess|nasell|calamar|seppi|cozze"
