@@ -1,0 +1,32 @@
+name: Aggiorna menù
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/menu.yml']
+permissions:
+  contents: write
+jobs:
+  lettura:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q pdfplumber
+      - name: Scarica e legge il PDF
+        run: |
+          mkdir -p out
+          curl -sSL -A "Mozilla/5.0" -w '%{http_code} %{content_type} %{size_download}\n' -o out/menu.pdf "https://www.iperal.it/wp-content/uploads/Menu_melzo_bergamo.pdf?v=$(date +%s)" | tee out/stato.txt
+          python - <<'P' || true
+          import pdfplumber,json
+          r=[]
+          with pdfplumber.open('out/menu.pdf') as d:
+              for p in d.pages:
+                  r.append({'w':p.width,'h':p.height,'words':[[round(w['x0'],1),round(w['x1'],1),round(w['top'],1),round(w['bottom'],1),round(w['size'],1),w['fontname'][-22:],w['text']] for w in p.extract_words(extra_attrs=['size','fontname'],keep_blank_chars=False)]})
+          json.dump(r,open('out/parole.json','w'),ensure_ascii=False)
+          P
+      - name: Salva il risultato su un ramo di prova
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -q -B prova-lettura
+          git add -f out && git commit -qm "Prova di lettura" && git push -qf origin prova-lettura
