@@ -73,7 +73,6 @@ li>span:first-child{flex:0 1 auto}li b{flex:none;font-weight:700;white-space:now
 .chips .ok{margin:0;flex:none}.chips [aria-pressed=true]{border-color:var(--ink);background:light-dark(#ffe9d0,#4a2e14)}.chips [aria-pressed=true] .ok{--cut:light-dark(#ffe9d0,#4a2e14)}
 .gl{display:flex;gap:10px}
 .dim{opacity:.28}li,.star{transition:opacity .15s}
-.next{display:block;width:100%;min-height:44px;border:0;background:none;text-align:start;padding:9px 2px 5px;font-size:16px;line-height:1.35}.next::after{content:" ›";color:var(--head);font-weight:700}.next b{color:var(--head)}
 @media(max-width:560px){.chips{grid-template-columns:1fr 1fr;justify-content:stretch}}
 .shut{text-align:center;padding-block:44px 30px}.shut h2{font-size:clamp(32px,5vw,46px)}.shut p{margin-top:12px;color:var(--soft)}
 .shut button{margin-top:24px;min-height:50px;border:0;border-radius:25px;padding:6px 26px;background:var(--org);color:var(--brown);font-weight:700}
@@ -159,12 +158,6 @@ const filt=new Set(),none=el('p','Nessun piatto di questo giorno ha le icone sce
 const tag=(e,x)=>{e.dataset.t=(x.gf?'g':'')+(x.k||'')+(hot(x.name)?'c':'');return e};
 function mark(){let n=0;for(const e of document.querySelectorAll('[data-t]')){const ok=[...filt].every(f=>e.dataset.t.includes(f));e.classList.toggle('dim',!ok);n+=ok}
   for(const b of document.querySelectorAll('[data-f]'))b.setAttribute('aria-pressed',filt.has(b.dataset.f));none.hidden=n>0}
-// Una riga con il piatto speciale del prossimo giorno aperto
-function nextSpecial(cur){
-  const k=Object.keys(all).sort().find(k=>k>cur&&open(k));if(!k)return[];
-  const e=Object.entries(all[k]).find(([t])=>/^piatto speciale/i.test(clean(t)));if(!e)return[];
-  const dm=new Date();dm.setDate(dm.getDate()+1);const w=k===iso(new Date())?'oggi':k===iso(dm)?'domani':fmt(k,{weekday:'long',day:'numeric'});
-  const b=el('button',null,'next');b.type='button';b.append(el('b',w[0].toUpperCase()+w.slice(1)+': '),parse(e[1][0]).name);b.onclick=()=>{go(k);scrollTo(0,0)};return[b]}
 function go(k){pick=k;draw()}
 // Scorrere con il dito a sinistra o a destra cambia giorno
 let t0=null;
@@ -196,7 +189,7 @@ function draw(){
     if(/^piatto speciale/i.test(title)){const c=tag(el('div',null,'star'),it[0]),h=named('h2',it[0]);c.append(el('p','Il piatto speciale'),h,el('strong',it[0].price));star.append(c);continue}
     const u=el('ul');u.append(...it.map(x=>{const l=tag(el('li'),x);l.append(named('span',x),el('i'),el('b',x.price));return l}));
     const sec=el('section');sec.append(el('h3',title),u);box.append(sec)}
-  star.append(...nextSpecial(cur),chips,key,none);specials(cur);sum(cur,1);mark();
+  star.append(chips,key,none);specials(cur);sum(cur,1);mark();
 }
 draw();
 // Come app: copia salvata per quando manca la rete, e ricarica se è rimasta aperta da più di 30 minuti
