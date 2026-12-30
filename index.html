@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8">
+<title>Menù Melzo</title>
+<meta name="description" content="Il menù del giorno, pagina non ufficiale.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#f7941d">
+<link rel="icon" href="icona.png">
+<link rel="apple-touch-icon" href="icona.png">
+<meta name="apple-mobile-web-app-title" content="Menù Melzo">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1e1410);--ink:light-dark(#33201a,#fbeee6);--soft:light-dark(#75534f,#d3b2ac);--line:light-dark(#d9bdb8,#5e3a36);--org:#f7941d;--brown:#33201a;--head:light-dark(#b04f00,#ffab4a);--ok:light-dark(#9a6200,#f2bd4b);--slash:light-dark(#c4161c,#ff7b6e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Young Serif",Georgia,serif;font-weight:400;line-height:1.08;margin:0;text-wrap:balance}
+p{margin:0}button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.in{max-width:1040px;margin:auto;padding-inline:20px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{background:var(--org);color:var(--brown);padding-block:12px 13px}
+header p{font-weight:600;font-size:15px;line-height:1.35}
+h1{font-size:clamp(23px,6.8vw,42px);margin-block:2px 4px}h1::first-letter{text-transform:uppercase}
+header small{font-size:14px;font-weight:400}
+</style>
+<header><div class="in"><p>Iperal Melzo, a pranzo</p><h1 id="title">Menù del giorno</h1><p><span id="when">Orario indicato: 11:30–14:30</span></p><p><small>Pagina non ufficiale, non collegata a Iperal</small></p></div></header>
+<style>
+nav{border-bottom:1px solid var(--line)}
+#days{display:flex;gap:4px;overflow-x:auto;padding-block:8px;scroll-snap-type:x proximity}
+#days button{flex:1 0 44px;min-height:50px;border:0;border-radius:14px;background:none;font-size:14px;line-height:1.15;padding:4px 2px;scroll-snap-align:center}
+#days b{display:block;font:700 19px/1.1 Figtree,sans-serif}
+#days .off{color:var(--soft)}#days .off b{text-decoration:line-through;text-decoration-thickness:1px}
+#days [aria-pressed=true]{background:var(--org);color:var(--brown)}
+#days :focus-visible{outline-color:var(--ink);outline-offset:-3px}
+</style>
+<nav aria-label="Giorni"><div class="in" id="days"></div></nav>
+<style>
+main{padding-block:16px 44px}
+.star{background:light-dark(#33201a,#432c23);color:#fff;border-radius:6px;padding:26px 28px;display:grid;grid-template-columns:1fr auto;gap:6px 24px;align-items:end}
+.star p{grid-column:1/-1;font-weight:700}.star h2{font-size:clamp(28px,4.4vw,42px)}.star strong{color:var(--org);font:400 clamp(26px,4vw,38px)/1.1 "Young Serif",serif;white-space:nowrap}
+li{display:flex;align-items:baseline;gap:10px;padding-block:7px}
+.star>p{grid-column:1/-1}
+#note{font-size:15px;line-height:1.4;color:var(--soft);margin-top:26px}
+details{border:2px solid var(--line);border-radius:10px;margin-top:22px}
+details summary{position:sticky;top:0;background:var(--bg);border-radius:10px;display:flex;align-items:center;gap:12px;min-height:56px;padding:8px 16px;cursor:pointer;font:400 23px/1.1 "Young Serif",Georgia,serif;color:var(--head);list-style:none}
+details summary::-webkit-details-marker{display:none}
+details summary::after{content:"";flex:none;width:9px;height:9px;border:solid;border-width:0 2.5px 2.5px 0;transform:rotate(45deg) translate(-2px,-2px)}
+details[open] summary::after{transform:rotate(225deg) translate(-2px,-2px)}
+#tot{margin-left:auto;font-weight:400;color:var(--ink);white-space:nowrap}
+#calc section{padding:0}details p strong{color:var(--ink)}details div{padding:0 16px 14px}#calc p{font-size:15px;color:var(--soft);margin-bottom:6px}
+#calc label{display:flex;align-items:center;gap:12px;min-height:44px;padding-block:4px;cursor:pointer;border-top:1px solid var(--line);font-size:16px;line-height:1.3}
+#calc label b{flex:none;margin-left:auto;white-space:nowrap}
+#calc input{flex:none;width:20px;height:20px;margin:0;accent-color:light-dark(#b04f00,#ffab4a)}
+.cols{columns:2;column-gap:56px}
+section{break-inside:avoid;padding-top:28px}
+h3{font-size:30px;color:var(--head);margin-bottom:8px}
+ul{list-style:none;margin:0;padding:0}
+li{margin:0}
+li i{flex:1 0 16px;border-bottom:2px dotted var(--line)}
+li>span:first-child{flex:0 1 auto}li b{flex:none;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+.ok{display:inline-block;width:22px;height:22px;margin-left:6px;vertical-align:-5px;color:var(--ok)}.ok svg{display:block}
+.star .ok:not(.leaf,.fish,.chili){color:#ffc56b;--slash:#ff8473}
+.key{display:flex;gap:10px;margin-top:22px;font-size:15px;line-height:1.4}.key .ok{flex:none;margin:0}.two{margin-top:10px}.two{gap:5px 6px;flex-wrap:wrap;align-items:center}.two span:nth-child(2),.two span:nth-child(4){margin-right:5px}.chili{color:light-dark(#c4161c,#ff6a5c);--stem:light-dark(#3b7d2a,#93d07c)}.star .chili{color:#ff6a5c;--stem:#93d07c}
+.nb{white-space:nowrap}.leaf{color:light-dark(#3b7d2a,#93d07c);--cut:var(--bg)}.fish{color:light-dark(#1f6f9e,#7cc4ec);--cut:var(--bg)}.star .leaf{color:#93d07c;--cut:#33201a}.star .fish{color:#7cc4ec;--cut:#33201a}
+.shut{text-align:center;padding-block:44px 30px}.shut h2{font-size:clamp(32px,5vw,46px)}.shut p{margin-top:12px;color:var(--soft)}
+.shut button{margin-top:24px;min-height:50px;border:0;border-radius:25px;padding:6px 26px;background:var(--org);color:var(--brown);font-weight:700}
+@media(max-width:700px){.cols{columns:1}.star{padding:14px 16px}.star h2{font-size:24px}.star strong{font-size:23px}.key{margin-top:14px}section{padding-top:20px}h3{font-size:25px;margin-bottom:4px}.shut{padding-block:26px 18px}}
+#week{margin-top:22px}#week+#calc{margin-top:12px}#week summary::after{margin-left:auto}#week summary{position:static;font-size:21px}#calc summary{font-size:21px}#all{margin-top:14px}#all a{color:var(--head);font-weight:600;display:inline-block;padding-block:8px}
+#week button{display:grid;grid-template-columns:3.7em 1fr auto;gap:10px;align-items:center;width:100%;min-height:50px;padding:6px 0;border:0;border-top:1px solid var(--line);background:none;text-align:start;font-size:16px;line-height:1.3}
+#week button>b:first-child{color:var(--head);white-space:nowrap}#week button>b:last-child{white-space:nowrap}
+#week [aria-current]{background:light-dark(#ffe9d0,#4a2e14);box-shadow:-16px 0 0 light-dark(#ffe9d0,#4a2e14),16px 0 0 light-dark(#ffe9d0,#4a2e14)}
+</style>
+<main class="in"><div id="star"></div><div id="menu" aria-live="polite"></div><p id="note">Le icone sono indicative: si basano sul nome del piatto, non le mette Iperal e non possiamo garantire che siano corrette.</p><details id="calc"><summary>Quanto spendo?<strong id="tot" aria-live="polite"></strong></summary><div><p>Segna i piatti per farti un’idea della spesa. È un calcolo indicativo: vale il prezzo in cassa, e da qui non si ordina e non si paga.</p><section id="pick" aria-label="Piatti"></section></div></details>
+<p id="all"><a href="https://ristoranti.iperal.it/allergeni.pdf">Allergeni (PDF Iperal)</a></p></main>
+
+<style>
+footer{background:var(--brown);color:#fff;padding-block:36px 44px}
+footer .in{display:grid;grid-template-columns:1fr 1fr;gap:28px 56px}
+footer h3{color:#fff;font-size:26px}footer a{color:var(--org);display:inline-block;padding-block:8px;font-weight:600}
+.sm{font-size:14px;color:#e8d6cc;margin-top:4px}.fine h3{margin-bottom:8px}.fine ul{padding:0}.fine li{display:block;padding-block:5px}.fine li b{white-space:normal;color:#fff}
+.fine{grid-column:1/-1;font-size:14px;color:#e8d6cc;max-width:68ch}
+@media(max-width:560px){footer .in{grid-template-columns:1fr}}
+</style>
+<footer><div class="in"><div><h3>Dove</h3><p>Strada Provinciale 13<br>20066 Melzo (MI)</p><a href="https://www.google.com/maps/search/?api=1&query=Iperal+Melzo+Strada+Provinciale+13">Apri la mappa</a></div>
+<div><h3>Quando</h3><p>Ristorante: lunedì–sabato, 11:30–14:30<br>Bar: tutti i giorni, 7:30–20:00</p><p class="sm">Orari indicati sul sito Iperal. Possono cambiare, soprattutto nei festivi: verifica prima di andare.</p><p id="src"></p></div>
+<div class="fine"><h3>Note importanti</h3>
+<ul><li><b>Pagina non ufficiale.</b> Non è gestita, approvata o sponsorizzata da Iperal e non è un suo canale di informazione.</li>
+<li><b>Nome e marchi.</b> Il nome Iperal e gli eventuali marchi appartengono ai rispettivi titolari. Qui il nome serve solo a indicare di quale ristorante è il menù.</li>
+<li><b>Menù e prezzi.</b> Sono ricopiati in automatico dal menù settimanale pubblicato su iperal.it e possono contenere errori, essere incompleti o non aggiornati. Fanno fede solo il menù originale e i prezzi esposti nel punto vendita. <span id="upd"></span></li>
+<li><b>Icone, glutine e allergeni.</b> Le icone (glutine, vegetariano, pesce, piccante) si basano solo sul nome del piatto: possono essere sbagliate o mancare, e non possiamo garantirne l’affidabilità. Ingredienti e contaminazioni non sono verificati. Se hai allergie, intolleranze, celiachia o segui una dieta per motivi di salute, non usare questa pagina per scegliere: chiedi al personale. L’avviso generale di Iperal è nel PDF Allergeni.</li>
+<li><b>Nessuna vendita.</b> Da questa pagina non si ordina, non si prenota e non si paga.</li></ul></div></div></footer>
+<script type="application/json" id="data">{"pdf":"https://www.iperal.it/wp-content/uploads/Menu_melzo_bergamo.pdf","weeks":[
+{"from": "2026-12-28", "days": {"2026-12-28": {"⭐ Piatto speciale": ["Insalata di polpo con patate, sedano, olive e pomodorini|8,90 €|1|p"], "🍝 Primi": ["Tagliolini al salmone|3,90 €|0|p", "Penne alla puttanesca|3,90 €|0|", "Risotto alla milanese|3,90 €|1|"], "🍖 Secondi": ["Cordon bleu|5,90 €|0|", "Filetto di spada con erbe aromatiche|6,50 €|1|p"], "🥦 Contorni": ["Patatine fritte|2,90 €|0|v", "Insalata di fagioli|2,90 €|1|"], "🥗 Piatti freddi": ["Insalatona al tonno|4,90 €|1|p", "Insalatona bufalina|4,90 €|1|", "Insalatona vegetariana|4,90 €|1|v", "Bresaola|5,90 €|1|", "Crudo e mozzarella|5,90 €|1|", "Sottofesa all'inglese con rucola e raspadura|5,90 €|1|"], "🍰 Dolci e frutta": ["Dessert|2,70–4,00 €|0|", "Frutta o macedonia|2,70–4,00 €|1|v"]}, "2026-12-29": {"⭐ Piatto speciale": ["Hamburger di manzo con Taleggio, pancetta e cipolla caramellata|7,90 €|0|"], "🍝 Primi": ["Cavatelli con speck e zafferano|3,90 €|0|", "Cannelloni di magro|3,90 €|0|v", "Risotto con pere al vino rosso e formaggio fresco|3,90 €|1|v"], "🍖 Secondi": ["Frittata alla caprese|5,20 €|0|v", "Spezzatino di manzo ai funghi|5,90 €|0|"], "🥦 Contorni": ["Polenta|2,90 €|1|v", "Melanzane al funghetto|2,90 €|1|v"], "🥗 Piatti freddi": ["Insalatona al tonno|4,90 €|1|p", "Insalatona leggera|4,90 €|1|", "Insalatona con tacchino, carote, fichi, noci pecan e pecorino|4,90 €|1|", "Bresaola con rucola e caprino|5,90 €|1|", "Tonnato|5,90 €|0|p", "Prosciutto crudo|5,90 €|1|"], "🍰 Dolci e frutta": ["Dessert|2,70–4,00 €|0|", "Frutta o macedonia|2,70–4,00 €|1|v"]}, "2026-12-30": {"⭐ Piatto speciale": ["Scaloppine ai funghi porcini con polenta|7,90 €|0|"], "🍝 Primi": ["Garganelli con ragù di coniglio alla ligure|3,90 €|0|", "Maccheroni cacio e pepe|3,90 €|0|v", "Risotto alla parmigiana|3,90 €|1|v"], "🍖 Secondi": ["Torta salata ricotta e spinaci|5,20 €|0|v", "Pollo in parti all'ortolana|5,90 €|0|"], "🥦 Contorni": ["Peperoni in agrodolce|2,90 €|1|v", "Patate novelle|2,90 €|1|v"], "🥗 Piatti freddi": ["Insalatona affumicata|4,90 €|1|", "Insalatona nizzarda|4,90 €|1|p", "Insalatona esotica|4,90 €|1|", "Bresaola|5,90 €|1|", "Crudo e mozzarella|5,90 €|1|", "Sottofesa all'inglese con verdure grigliate|5,90 €|1|"], "🍰 Dolci e frutta": ["Dessert|2,70–4,00 €|0|", "Frutta o macedonia|2,70–4,00 €|1|v"]}, "2026-12-31": {"⭐ Piatto speciale": ["Polenta e formaggio Casera con salsiccia e porcini in umido|7,90 €|0|"], "🍝 Primi": ["Tagliatelle gamberi e zucchine|3,90 €|0|p", "Malloreddus con crema di pecorino, broccolo e salame piccante|3,90 €|0|", "Risotto con squacquerone, rucola e pistacchi|3,90 €|1|v"], "🍖 Secondi": ["Spalla di vitello arrosto|5,90 €|1|", "Filetto di salmone al vapore con salsa alla curcuma|6,50 €|0|p"], "🥦 Contorni": ["Patate schiacciate all'olio extra vergine di oliva|2,90 €|1|v", "Ceci al rosmarino|2,90 €|1|v"], "🥗 Piatti freddi": ["Insalatona nizzarda|4,90 €|1|p", "Insalatona con pollo e mais|4,90 €|1|", "Insalatona con gamberi, zucca, pomodori, uvetta e feta|4,90 €|1|p", "Bresaola|5,90 €|1|", "Sottofesa all'inglese con rucola e raspadura|5,90 €|1|", "Tonnato|5,90 €|0|p"], "🍰 Dolci e frutta": ["Dessert|2,70–4,00 €|0|", "Frutta o macedonia|2,70–4,00 €|1|v"]}, "2027-01-01": "Chiuso. Buon Capodanno!", "2027-01-02": {"⭐ Piatto speciale": ["Goulash con polenta|7,90 €|0|"], "🍝 Primi": ["Pizzoccheri|4,90 €|0|v", "Crespelle al prosciutto|3,90 €|0|", "Risotto con vino rosso di Valtellina e Taleggio|3,90 €|1|v"], "🍖 Secondi": ["Coppa di maialino con salsa al rhum e castagne|5,90 €|0|", "Filetto di pesce spada con rucola e pomodorini|6,50 €|1|p"], "🥦 Contorni": ["Polenta|2,90 €|1|v", "Patate novelle|2,90 €|1|v"], "🥗 Piatti freddi": ["Insalatona tonno e uova sode|4,90 €|1|p", "Insalatona esotica|4,90 €|1|", "Insalatona leggera|4,90 €|1|", "Bresaola con rucola e raspadura|5,90 €|1|", "Tonnato|5,90 €|0|p", "Sottofesa all'inglese|5,90 €|1|"], "🍰 Dolci e frutta": ["Dessert|2,70–4,00 €|0|", "Frutta o macedonia|2,70–4,00 €|1|v"]}, "2027-01-03": "La domenica il ristorante è chiuso."}},
+{"from": "2026-12-21", "days": {"2026-12-21": {"⭐ Piatto speciale": ["Paella di pesce|7,90 €|1|p"], "🍝 Primi": ["Tagliatelle al ragù|3,90 €|0|", "Penne alla puttanesca|3,90 €|0|", "Risotto con caprino ed erba cipollina|3,90 €|1|v"], "🍖 Secondi": ["Cosciotto di pollo alle erbe|5,90 €|1|", "Filetto di salmone in crosta di corn flakes|6,50 €|0|p"], "🥦 Contorni": ["Rösti di patate|2,90 €|0|v", "Bianchi di Spagna alla pizzaiola|2,90 €|1|v"], "🥗 Piatti freddi": ["Insalatona al tonno|4,90 €|1|p", "Insalatona valtellinese|4,90 €|1|", "Insalatona leggera|4,90 €|1|", "Bresaola|5,90 €|1|", "Sottofesa all'inglese con rucola e raspadura|5,90 €|1|", "Prosciutto crudo|5,90 €|1|"], "🍰 Dolci e frutta": ["Dessert|2,70–4,00 €|0|", "Frutta o macedonia|2,70–4,00 €|1|v"]}, "2026-12-22": {"⭐ Piatto speciale": ["Hamburger altoatesino con patatine fritte|7,90 €|0|"], "🍝 Primi": ["Lasagne zucca e salsiccia|3,90 €|0|", "Maccheroni cacio e pepe|3,90 €|0|v", "Risotto alla milanese|3,90 €|1|"], "🍖 Secondi": ["Spezzatino di manzo con patate e piselli|5,90 €|0|", "Filetto di orata gratinato alle erbe|6,50 €|0|p"], "🥦 Contorni": ["Patate schiacciate all'olio extra vergine di oliva|2,90 €|1|v", "Cavolfiori gratinati alla siciliana|2,90 €|0|"], "🥗 Piatti freddi": ["Insalatona al tonno|4,90 €|1|p", "Insalatona con pollo e mais|4,90 €|1|", "Insalatona con tacchino, carote, fichi, noci pecan e pecorino|4,90 €|1|", "Sottofesa all'inglese|5,90 €|1|", "Bresaola con rucola e caprino|5,90 €|1|", "Tonnato|5,90 €|0|p"], "🍰 Dolci e frutta": ["Dessert|2,70–4,00 €|0|", "Frutta o macedonia|2,70–4,00 €|1|v"]}, "2026-12-23": {"⭐ Piatto speciale": ["Salmì di cervo con polenta|7,90 €|0|"], "🍝 Primi": ["Cavatelli con speck e zafferano|3,90 €|0|", "Gnocchetti sardi al pesto di pomodori secchi|3,90 €|0|v", "Risotto alla curcuma mantecato al caprino|3,90 €|1|v"], "🍖 Secondi": ["Falafel di ceci con salsa allo yogurt|5,20 €|0|v", "Filetto di maiale al pepe rosa|5,90 €|0|"], "🥦 Contorni": ["Lenticchie in umido|2,90 €|1|", "Patate novelle|2,90 €|1|v"], "🥗 Piatti freddi": ["Insalatona con mozzarelle, due pomodori e tonno|4,90 €|1|p", "Insalatona nizzarda|4,90 €|1|p", "Insalatona esotica|4,90 €|1|", "Bresaola con rucola e raspadura|5,90 €|1|", "Crudo e mozzarella|5,90 €|1|", "Sottofesa all'inglese con verdure grigliate|5,90 €|1|"], "🍰 Dolci e frutta": ["Dessert|2,70–4,00 €|0|", "Frutta o macedonia|2,70–4,00 €|1|v"]}, "2026-12-24": {"⭐ Piatto speciale": ["Galletto al forno con patate|7,90 €|1|"], "🍝 Primi": ["Cannelloni di carne|3,90 €|0|", "Linguine alla gricia|3,90 €|0|", "Risotto con Taleggio e carciofi|3,90 €|1|v"], "🍖 Secondi": ["Torta salata ricotta e spinaci|5,20 €|0|v", "Scaloppine di maiale al marsala|5,90 €|0|"], "🥦 Contorni": ["Broccolo romanesco con acciughe, olive e peperoncino|2,90 €|1|p", "Patate prezzemolate|2,90 €|1|v"], "🥗 Piatti freddi": ["Insalatona al tonno|4,90 €|1|p", "Insalatona affumicata|4,90 €|1|", "Insalatona leggera|4,90 €|1|", "Bresaola|5,90 €|1|", "Sottofesa all'inglese con rucola e raspadura|5,90 €|1|", "Tonnato|5,90 €|0|p"], "🍰 Dolci e frutta": ["Dessert|2,70–4,00 €|0|", "Frutta o macedonia|2,70–4,00 €|1|v"]}, "2026-12-25": "Chiuso. Buon Natale!", "2026-12-26": "Chiuso per Santo Stefano.", "2026-12-27": "La domenica il ristorante è chiuso."}}
+]}</script>
+<script>
+{
+const $=i=>document.getElementById(i),el=(t,x,c)=>{const e=document.createElement(t);if(x!=null)e.textContent=x;if(c)e.className=c;return e};
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const day=s=>{const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c)};
+const fmt=(s,o)=>day(s).toLocaleDateString('it-IT',o),full={weekday:'long',day:'numeric',month:'long'};
+// Ogni piatto è "nome|prezzo|1 se poco o niente glutine|v vegetariano, p pesce, vuoto altrimenti"; un giorno di chiusura è una stringa
+const src=JSON.parse($('data').textContent),all={};let pick=null;
+src.weeks.slice().reverse().forEach(w=>Object.assign(all,w.days));
+$('upd').textContent='Ultima settimana caricata: dal '+fmt(src.weeks.map(w=>w.from).sort().pop(),{day:'numeric',month:'long',year:'numeric'})+'.';
+if(src.pdf.startsWith('https://www.iperal.it/')){const a=el('a','Menù originale in PDF');a.href=src.pdf;$('src').append(a)}
+// La pagina si apre sempre sul giorno corrente
+const target=()=>iso(new Date());
+const open=k=>all[k]&&typeof all[k]!=='string';
+const list=()=>{const n=day(target());n.setDate(n.getDate()-(n.getDay()+6)%7);const r=[],last=Object.keys(all).sort().pop()||'';
+  for(let i=0;i<14;i++){const k=iso(n);if(i<7||k<=last)r.push(k);n.setDate(n.getDate()+1)}return r};
+const parse=r=>{const[name,price,g,k]=r.split('|');return{name,price,gf:g==='1',k}};
+const tick=()=>{const s=el('span',null,'ok');s.innerHTML='<svg viewBox="0 0 24 24" width="22" height="22" role="img" aria-label="poco o niente glutine, non adatto ai celiaci"><path d="M12 23V7" stroke="currentColor" stroke-width="1.8"/><g fill="currentColor"><path d="M12 1q3 3 0 7-3-4 0-7z"/><path d="M11.4 11Q7 10.500 6.500 6q4.500.5 4.900 5zM12.600 11q4.400-.5 4.900-5-4.500.5-4.900 5zM11.400 15.500Q7 15 6.500 10.500q4.500.5 4.900 5zM12.600 15.500q4.400-.5 4.900-5-4.500.5-4.900 5zM11.400 20Q7 19.500 6.500 15q4.500.5 4.900 5zM12.600 20q4.400-.5 4.900-5-4.500.5-4.900 5z"/></g><path d="M3 21L21 3" stroke="var(--slash)" stroke-width="2.4" stroke-linecap="round"/></svg>';return s};
+const pic=(c,t,p)=>{const e=el('span',null,'ok '+c);e.innerHTML=`<svg viewBox="0 0 24 24" width="22" height="22" role="img" aria-label="${t}">${p}</svg>`;return e};
+const leaf=()=>pic('leaf','vegetariano','<path d="M20.500 3Q22 19 10.500 19 4 18.500 4.500 12 6 4 20.500 3z" fill="currentColor"/><path d="M3 22Q7 13 15 8.500" stroke="var(--cut)" stroke-width="1.7" fill="none" stroke-linecap="round"/><path d="M3 22l2.600-4.800" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>');
+const fish=()=>pic('fish','con pesce','<path d="M1.500 12Q8 4.500 16 10.500L22.500 6.500Q20.500 12 22.500 17.500L16 13.500Q8 19.500 1.500 12z" fill="currentColor"/><circle cx="6.800" cy="11" r="1.300" fill="var(--cut)"/>');
+const chili=()=>pic('chili','piccante','<path d="M17.500 6.500Q21 9 18.500 14 14.500 21.500 2.500 21.500 11 18 12 11.500 12.500 7 17.500 6.500z" fill="currentColor"/><path d="M12.800 8.200Q15 4.800 19.800 8.600M16.800 6.400Q17 3.500 20 2.500" fill="none" stroke="var(--stem)" stroke-width="2.200" stroke-linecap="round"/>');
+// Piccante si ricava dal nome del piatto, senza bisogno di segnarlo nei dati
+const hot=n=>/peperoncin|piccant|arrabbiata|nduja|diavola|jalape|habanero/i.test(n);
+const named=(t,x)=>{const e=el(t),w=x.name.split(' '),z=el('span',w.pop(),'nb');if(x.gf)z.append(tick());if(x.k==='v')z.append(leaf());if(x.k==='p')z.append(fish());if(hot(x.name))z.append(chili());e.append(w.length?w.join(' ')+' ':'',z);return e};
+const clean=t=>t.replace(/^[^\p{L}]+/u,'');
+// Conto: piatti scelti per giorno, in centesimi; un prezzo può essere un intervallo (2,70–4,00)
+let bill={};try{const b=JSON.parse(localStorage.getItem('bill')||'{}');for(const k in b)if(k>=iso(new Date())&&Array.isArray(b[k]))bill[k]=b[k]}catch{}
+const store=()=>{try{localStorage.setItem('bill',JSON.stringify(bill))}catch{}};
+const cents=p=>{const n=(p.match(/\d+,\d\d/g)||[]).map(x=>+x.replace(',',''));return n.length?[n[0],n[n.length-1]]:null};
+const eur=c=>Math.floor(c/100)+','+String(c%100).padStart(2,'0');
+function sum(k,fresh){
+  $('calc').hidden=$('note').hidden=!open(k);if(!open(k))return;
+  const ds=Object.values(all[k]).flat().map(parse),has=x=>(bill[k]||[]).includes(x.name);
+  if(fresh)$('pick').replaceChildren(...ds.map((x,i)=>{const l=el('label'),c=el('input');c.type='checkbox';c.id='c'+i;c.checked=has(x);
+    c.onchange=()=>{const a=(bill[k]||[]).filter(n=>n!==x.name);bill[k]=c.checked?[...a,x.name]:a;store();sum(k)};l.append(c,el('span',x.name),el('b',x.price));return l}));
+  let a=0,z=0;for(const x of ds.filter(has)){const c=cents(x.price);if(c){a+=c[0];z+=c[1]}}
+  $('tot').textContent=z?(a===z?eur(a):eur(a)+'–'+eur(z))+' €':''}
+// Piatti speciali della settimana del giorno scelto: un tocco apre il menù di quel giorno
+const week=el('details'),wl=el('div');week.id='week';week.append(el('summary','Piatti speciali della settimana'),wl);$('calc').before(week);
+function specials(cur){
+  const n=day(cur);n.setDate(n.getDate()-(n.getDay()+6)%7);const rows=[];
+  for(let i=0;i<7;i++){const k=iso(n);n.setDate(n.getDate()+1);if(!open(k))continue;
+    const e=Object.entries(all[k]).find(([t])=>/^piatto speciale/i.test(clean(t)));if(!e)continue;const x=parse(e[1][0]);
+    const b=el('button');b.type='button';b.append(el('b',fmt(k,{weekday:'short',day:'numeric'})),el('span',x.name),el('b',x.price));
+    if(k===cur)b.setAttribute('aria-current','date');b.setAttribute('aria-label',fmt(k,full)+': '+x.name+', '+x.price+'. Apri il menù');
+    b.onclick=()=>{week.open=false;go(k);scrollTo(0,0)};rows.push(b)}
+  wl.replaceChildren(...rows);week.hidden=!rows.length}
+function go(k){pick=k;draw()}
+function draw(){
+  const cur=pick||target(),d=all[cur],ks=list(),box=$('menu'),star=$('star');
+  $('title').textContent=fmt(cur,full);
+  $('when').textContent=open(cur)?'Orario indicato: 11:30–14:30':d||day(cur).getDay()===0?'Risulta chiuso':'Menù in arrivo';
+  $('days').replaceChildren(...ks.map(k=>{const b=el('button',fmt(k,{weekday:'short'}),open(k)?'':'off');b.append(el('b',day(k).getDate()));b.setAttribute('aria-pressed',k===cur);b.setAttribute('aria-label',fmt(k,full)+(open(k)?'':', nessun menù'));b.onclick=()=>go(k);return b}));
+  const s=$('days').querySelector('[aria-pressed=true]');if(s)$('days').scrollLeft=s.offsetLeft-$('days').offsetLeft-$('days').clientWidth/2+30;
+  box.replaceChildren();star.replaceChildren();box.className='';
+  if(!open(cur)){sum(cur,1);
+    const w=el('div',null,'shut'),sun=day(cur).getDay()===0;
+    w.append(el('h2',d||(sun?'La domenica il ristorante è chiuso.':'Il menù non è ancora uscito.')));
+    const nx=Object.keys(all).sort().find(k=>k>cur&&open(k));
+    if(nx){const b=el('button','Vai a '+fmt(nx,{weekday:'long',day:'numeric'}));b.onclick=()=>go(nx);w.append(b)}
+    else w.append(el('p','Il prossimo menù compare qui appena Iperal lo pubblica.'));
+    box.append(w);specials(cur);return}
+  box.className='cols';
+  const key=el('p',null,'key'),kt=el('span');kt.append('Probabilmente poco o niente glutine, a giudicare dal nome. ',el('strong','Non verificato: non adatto a chi è celiaco o allergico.'));key.append(tick(),kt);
+  const k2=el('p',null,'key two');k2.append(leaf(),el('span','Vegetariano'),fish(),el('span','Con pesce'),chili(),el('span','Piccante'));;
+  for(const[t,rows]of Object.entries(d)){const title=clean(t),it=rows.map(parse);if(!it.length)continue;
+    if(/^piatto speciale/i.test(title)){const c=el('div',null,'star'),h=named('h2',it[0]);c.append(el('p','Il piatto speciale'),h,el('strong',it[0].price));star.append(c);continue}
+    const u=el('ul');u.append(...it.map(x=>{const l=el('li');l.append(named('span',x),el('i'),el('b',x.price));return l}));
+    const sec=el('section');sec.append(el('h3',title),u);box.append(sec)}
+  star.append(key,k2);specials(cur);sum(cur,1);
+}
+draw();
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!(pick&&(bill[pick]||[]).length)){pick=null;draw()}});
+}
+</script></body></html>
